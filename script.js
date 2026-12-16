@@ -1,18 +1,45 @@
-// FunKidz navigation and small page enhancements
-const menuButton = document.querySelector('.menu-toggle');
-const navLinks = document.querySelector('.nav-links');
 
-menuButton?.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+// =================================
+// FUNKIDZ WEBSITE JAVASCRIPT
+// =================================
+
+// Mobile Navigation
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+  navLinks.classList.toggle("open");
+
+  const isOpen = navLinks.classList.contains("open");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+
 });
 
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
+
+// Close menu after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+  link.addEventListener("click", function () {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
   });
+
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+
+// Automatic Copyright Year
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
