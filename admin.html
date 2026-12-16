@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FunKidz admin</title>
+<link rel="icon" type="image/png" href="fav.png">
+<style>
+*{box-sizing:border-box}
+body{font:1rem/1.5 system-ui,sans-serif;background:#e8f7fd;color:#171717;margin:0;padding:20px}
+main{max-width:640px;margin:auto}
+img{height:60px}
+fieldset{background:#fff;border:3px solid #171717;border-radius:16px;margin:0 0 20px;padding:18px}
+legend{font-weight:700;background:#ffd21f;border:3px solid #171717;border-radius:8px;padding:2px 12px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{width:100%;font:inherit;padding:8px;border:2px solid #777;border-radius:8px;margin-top:4px}
+button{font:700 1rem system-ui,sans-serif;padding:10px 20px;border:3px solid #171717;border-radius:12px;background:#ff8a14;color:#171717;cursor:pointer;margin-right:8px}
+button:disabled{opacity:.5;cursor:default}
+#status{font-weight:700;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<img src="logo.png" alt="FunKidz">
+<h1>Admin panel</h1>
+<fieldset><legend>Sign in</legend>
+<label>GitHub username <input id="owner" autocomplete="username"></label>
+<label>Repository name <input id="repo" value="funkidz"></label>
+<label>Access token <input id="token" type="password" autocomplete="off"></label>
+<button id="load" type="button">Load content</button>
+</fieldset>
+<fieldset><legend>Website content</legend>
+<label>Main heading <input id="title"></label>
+<label>Introduction <textarea id="intro" rows="3"></textarea></label>
+<label>YouTube channel link <input id="youtube" type="url"></label>
+<label>Contact email <input id="email" type="email"></label>
+<label>Videos, one per line: name | https link <textarea id="videos" rows="6"></textarea></label>
+<button id="save" type="button" disabled>Save changes</button>
+</fieldset>
+<p id="status" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['title','intro','youtube','email'];
+let sha;
+const say=t=>$('status').textContent=t;
+async function api(options={}){
+  const url='https://api.github.com/repos/'+encodeURIComponent($('owner').value.trim())+'/'+encodeURIComponent($('repo').value.trim())+'/contents/content.json';
+  const r=await fetch(url,{cache:'no-store',...options,headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error(r.status===401?'Token is wrong or expired.':r.status===404?'Not found. Check the username, repository and token access.':r.status===403?'Token needs Contents: Read and write permission.':r.status===409?'The file changed. Load content again.':'GitHub error '+r.status);
+  return r.json();
+}
+const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const encode=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+$('load').onclick=async()=>{
+  say('Loading...');$('save').disabled=true;
+  try{
+    const file=await api(),c=JSON.parse(decode(file.content));
+    sha=file.sha;
+    fields.forEach(f=>$(f).value=c[f]||'');
+    $('videos').value=(c.videos||[]).map(v=>v.name+' | '+v.url).join('\n');
+    $('save').disabled=false;say('Content loaded.');
+  }catch(e){say(e.message)}
+};
+$('save').onclick=async()=>{
+  const c={};
+  fields.forEach(f=>c[f]=$(f).value.trim());
+  const lines=$('videos').value.split('\n').filter(l=>l.trim());
+  c.videos=lines.map(l=>{const i=l.lastIndexOf('|');return{name:l.slice(0,i).trim(),url:l.slice(i+1).trim()}});
+  if(c.videos.some(v=>!v.name||!v.url.startsWith('https://'))){say('Each video line needs: name | https link');return}
+  $('save').disabled=true;say('Saving...');
+  try{
+    const r=await api({method:'PUT',body:JSON.stringify({message:'Update website content',content:encode(JSON.stringify(c,null,1)),sha})});
+    sha=r.content.sha;say('Saved. The website updates in a few minutes.');
+  }catch(e){say(e.message)}
+  $('save').disabled=false;
+};
+</script>
+</body>
+</html>
