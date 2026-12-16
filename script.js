@@ -1,45 +1,63 @@
 
-// =================================
-// FUNKIDZ WEBSITE JAVASCRIPT
-// =================================
+// FunKidz Website JavaScript
 
-// Mobile Navigation
+const menuButton = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+// Mobile navigation
+menuButton?.addEventListener('click', () => {
 
-menuToggle.addEventListener("click", function () {
+  const isOpen = navLinks.classList.toggle('open');
 
-  navLinks.classList.toggle("open");
+  menuButton.setAttribute(
+    'aria-expanded',
+    String(isOpen)
+  );
 
-  const isOpen = navLinks.classList.contains("open");
-
-  menuToggle.setAttribute("aria-expanded", isOpen);
-
-  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuButton.setAttribute(
+    'aria-label',
+    isOpen ? 'Close menu' : 'Open menu'
+  );
 
 });
 
-
 // Close menu after clicking a link
+document.querySelectorAll('.nav-links a').forEach((link) => {
 
-document.querySelectorAll(".nav-links a").forEach(function (link) {
+  link.addEventListener('click', () => {
 
-  link.addEventListener("click", function () {
+    navLinks.classList.remove('open');
 
-    navLinks.classList.remove("open");
+    menuButton?.setAttribute(
+      'aria-expanded',
+      'false'
+    );
 
-    menuToggle.textContent = "☰";
-
-    menuToggle.setAttribute("aria-expanded", "false");
+    menuButton?.setAttribute(
+      'aria-label',
+      'Open menu'
+    );
 
   });
 
 });
 
+// Close menu using Escape key
+document.addEventListener('keydown', (event) => {
 
-// Automatic Copyright Year
+  if (event.key === 'Escape') {
 
-document.getElementById("year").textContent =
+    navLinks.classList.remove('open');
+
+    menuButton?.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+  }
+
+});
+
+// Automatic copyright year
+document.getElementById('year').textContent =
   new Date().getFullYear();
-
