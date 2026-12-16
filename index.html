@@ -125,6 +125,7 @@ summary{font-weight:700;cursor:pointer}
     <p id="msg" aria-live="polite">Tap the circle and count out loud up to 10.</p>
     <button id="star" type="button" aria-label="Tap to count">0</button>
     <button class="btn alt" id="reset" type="button">Start again</button>
+    <p id="latest" style="margin-top:32px"></p>
   </div>
 </section>
 
@@ -228,6 +229,17 @@ function ask(){
 }
 function add(t,fn){const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=t;b.onclick=fn;$('answers').appendChild(b)}
 ask();
+fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{
+  if(c.title)document.querySelector('h1').textContent=c.title;
+  if(c.intro)document.querySelector('.hero p').textContent=c.intro;
+  if(/^https:\/\//.test(c.youtube))document.querySelector('.hero a.btn').href=c.youtube;
+  if(c.email)document.querySelector('#contact a').href='mailto:'+c.email;
+  (c.videos||[]).forEach(v=>{
+    if(!/^https:\/\//.test(v.url))return;
+    const a=document.createElement('a');a.className='btn alt';a.href=v.url;a.target='_blank';a.rel='noopener';a.textContent=v.name;
+    $('latest').appendChild(a);
+  });
+}).catch(()=>{});
 </script>
 </body>
 </html>
