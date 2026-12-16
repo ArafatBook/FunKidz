@@ -1,383 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="FunKidz - A happy world of fun, creativity and adventures for kids.">
-
-  <title>FunKidz | A World of Fun & Imagination</title>
-
-  <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="apple-touch-icon" href="./assets/favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunKidz | Fun videos and learning for kids</title>
+<meta name="description" content="FunKidz shares cheerful rhymes, stories, drawing and learning videos for children.">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1ea52c;--lime:#72bd25;--red:#f4330f;--orange:#ff8a14;--yellow:#ffd21f;--blue:#1ea7dc;--ink:#171717;--paper:#fff;--sky:#e8f7fd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--ink);z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0}
+nav img{height:52px;display:block}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700}
+nav ul a:hover{color:var(--red)}
+.hero{background:var(--sky);padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.8rem,7vw,5rem);color:var(--green);text-shadow:1px 1px var(--ink),2px 2px var(--ink),3px 3px var(--ink),4px 4px var(--ink),5px 5px var(--ink),6px 6px var(--ink);margin-bottom:22px}
+.hero p{max-width:46ch;margin-bottom:28px}
+.btn{display:inline-block;font:800 1.15rem 'Baloo 2',cursive;padding:10px 26px;border:3px solid var(--ink);border-radius:14px;background:var(--orange);box-shadow:5px 5px 0 var(--ink);text-decoration:none;margin:0 14px 14px 0;cursor:pointer;color:var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.logo-card{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);padding:40px;transform:rotate(2deg)}
+section{padding:72px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.tile{border:3px solid var(--ink);border-radius:20px;padding:26px;box-shadow:7px 7px 0 var(--ink)}
+.tile h3{font-size:1.7rem;margin-bottom:8px}
+.g{background:var(--lime)}.y{background:var(--yellow)}.b{background:#7fd3f2}.o{background:#ffab55}
+.play{background:var(--yellow);border-block:3px solid var(--ink);text-align:center}
+#star{font:800 clamp(5rem,18vw,9rem) 'Baloo 2',cursive;width:1.5em;height:1.5em;border-radius:50%;border:4px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);cursor:pointer;margin:20px auto;display:block}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.parents ul{padding-left:20px}.parents li{margin-bottom:12px}
+.contact{background:var(--sky);text-align:center}
+.contact p{margin-bottom:24px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
+@media(max-width:760px){.hero .wrap,.parents{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-<header class="header">
-  <nav class="nav container">
-
-    <a href="#home" class="brand">
-      <img src="./assets/funkidz-logo.png" alt="FunKidz Original Logo">
-    </a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-menu">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#videos" class="nav-link">Videos</a>
-      <a href="#explore" class="nav-link">Explore</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#subscribe" class="nav-button">Join the Fun <span>↗</span></a>
-    </div>
-
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home"><img src="logo.png" alt="FunKidz home"></a>
+    <ul>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#parents">For parents</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 </header>
 
-<main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-  <div class="hero-decoration decoration-one">✦</div>
-  <div class="hero-decoration decoration-two">✧</div>
-  <div class="hero-decoration decoration-three">★</div>
-
-  <div class="container hero-layout">
-
-    <div class="hero-content">
-
-      <div class="welcome-label">
-        <span class="live-dot"></span>
-        WELCOME TO FUNKIDZ WORLD
-      </div>
-
-      <h1>
-        Where Little<br>
-        Minds Have<br>
-        <span>BIG FUN!</span>
-      </h1>
-
-      <p>
-        Discover a colorful world filled with creativity,
-        exciting adventures and endless happiness.
-        Every moment is a new adventure!
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#videos" class="btn btn-primary">
-          Explore Videos <span>▶</span>
-        </a>
-
-        <a href="#about" class="btn btn-secondary">
-          Discover More <span>→</span>
-        </a>
-      </div>
-
-      <div class="hero-bottom">
-        <span class="hero-mini-icon">🌈</span>
-        <div>
-          <strong>A world full of imagination</strong>
-          <small>Play • Learn • Create • Smile</small>
-        </div>
-      </div>
-
+<main id="home">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Watch, sing and learn together</h1>
+      <p>FunKidz is a bright little corner for rhymes, stories, drawing and first lessons that children and families can enjoy.</p>
+      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn alt" href="#play">Play a game</a>
     </div>
-
-    <div class="hero-visual">
-
-      <div class="visual-backdrop"></div>
-
-      <div class="visual-top-label">WELCOME FRIENDS!</div>
-
-      <div class="main-illustration">
-        <div class="illustration-sun">☀️</div>
-        <div class="illustration-rainbow">🌈</div>
-        <div class="illustration-character">🧸</div>
-        <div class="illustration-balloon balloon-one">🎈</div>
-        <div class="illustration-balloon balloon-two">🎈</div>
-        <div class="illustration-star star-a">✦</div>
-        <div class="illustration-star star-b">★</div>
-      </div>
-
-      <div class="floating-card floating-left">
-        <span>🎨</span>
-        <strong>Be Creative</strong>
-      </div>
-
-      <div class="floating-card floating-right">
-        <span>⭐</span>
-        <strong>Have Fun!</strong>
-      </div>
-
-    </div>
-
+    <div class="logo-card"><img src="logo.png" alt="FunKidz logo"></div>
   </div>
+</div>
 
-  <div class="hero-bottom-shape"></div>
-</section>
-
-
-<!-- FEATURE STRIP -->
-<section class="feature-strip">
-  <div class="container feature-grid">
-
-    <div class="feature-item">
-      <span>🎨</span>
-      <div>
-        <strong>CREATE</strong>
-        <small>Make something special</small>
-      </div>
+<section id="videos">
+  <div class="wrap">
+    <h2>Pick something fun</h2>
+    <div class="grid">
+      <article class="tile g"><h3>Rhymes</h3><p>Sing-along songs with easy words and happy beats.</p></article>
+      <article class="tile y"><h3>Stories</h3><p>Short tales about kindness, courage and friendship.</p></article>
+      <article class="tile b"><h3>Drawing</h3><p>Step-by-step art that little hands can follow.</p></article>
+      <article class="tile o"><h3>Learning</h3><p>Letters, numbers, colours and shapes through play.</p></article>
     </div>
-
-    <div class="feature-item">
-      <span>🚀</span>
-      <div>
-        <strong>EXPLORE</strong>
-        <small>Discover new adventures</small>
-      </div>
-    </div>
-
-    <div class="feature-item">
-      <span>🧩</span>
-      <div>
-        <strong>PLAY</strong>
-        <small>Enjoy every moment</small>
-      </div>
-    </div>
-
-    <div class="feature-item">
-      <span>💖</span>
-      <div>
-        <strong>SMILE</strong>
-        <small>Share happiness</small>
-      </div>
-    </div>
-
   </div>
 </section>
 
-
-<!-- VIDEOS -->
-<section class="section videos-section" id="videos">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">WATCH SOMETHING FUN</span>
-        <h2>Our Latest <span>Videos</span></h2>
-        <p>Discover fun moments and exciting adventures.</p>
-      </div>
-
-      <span class="section-side-icon">🎬</span>
-    </div>
-
-    <div class="video-grid">
-
-      <article class="video-card">
-        <div class="video-image image-yellow">
-          <span>🎨</span>
-          <div class="video-play">▶</div>
-          <small>CREATIVE FUN</small>
-        </div>
-        <div class="video-details">
-          <span class="video-tag">CREATIVITY</span>
-          <h3>Creative Adventures</h3>
-          <p>Let imagination come alive!</p>
-        </div>
-      </article>
-
-      <article class="video-card">
-        <div class="video-image image-blue">
-          <span>🚀</span>
-          <div class="video-play">▶</div>
-          <small>EXCITING ADVENTURES</small>
-        </div>
-        <div class="video-details">
-          <span class="video-tag blue-tag">ADVENTURE</span>
-          <h3>Explore The World</h3>
-          <p>Every day brings something new!</p>
-        </div>
-      </article>
-
-      <article class="video-card">
-        <div class="video-image image-pink">
-          <span>🦄</span>
-          <div class="video-play">▶</div>
-          <small>MAGICAL WORLD</small>
-        </div>
-        <div class="video-details">
-          <span class="video-tag pink-tag">IMAGINATION</span>
-          <h3>Magical Moments</h3>
-          <p>Let the magic begin!</p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="center-action">
-      <p>New videos will appear here when you add your YouTube video links.</p>
-    </div>
-
+<section id="play" class="play">
+  <div class="wrap">
+    <h2>Count the taps</h2>
+    <p id="msg" aria-live="polite">Tap the circle and count out loud up to 10.</p>
+    <button id="star" type="button" aria-label="Tap to count">0</button>
+    <button class="btn alt" id="reset" type="button">Start again</button>
   </div>
 </section>
 
-
-<!-- EXPLORE -->
-<section class="section explore-section" id="explore">
-
-  <div class="container">
-
-    <div class="center-heading">
-      <span class="eyebrow">FIND YOUR FAVORITE</span>
-      <h2>Explore Our <span>World</span></h2>
-      <p>A little something for every curious mind.</p>
+<section id="parents">
+  <div class="wrap parents">
+    <div>
+      <h2>For parents</h2>
+      <p>Screen time works best when you share it. Watch with your child and talk about what you see.</p>
     </div>
-
-    <div class="explore-grid">
-
-      <article class="explore-card explore-yellow">
-        <span class="explore-icon">🎨</span>
-        <h3>Creative Corner</h3>
-        <p>Colors, art and endless ideas.</p>
-        <span class="explore-number">01</span>
-      </article>
-
-      <article class="explore-card explore-pink">
-        <span class="explore-icon">📚</span>
-        <h3>Story World</h3>
-        <p>Stories full of wonder and fun.</p>
-        <span class="explore-number">02</span>
-      </article>
-
-      <article class="explore-card explore-blue">
-        <span class="explore-icon">🧩</span>
-        <h3>Games & Puzzles</h3>
-        <p>Play, think and discover.</p>
-        <span class="explore-number">03</span>
-      </article>
-
-      <article class="explore-card explore-green">
-        <span class="explore-icon">🌍</span>
-        <h3>Little Discoveries</h3>
-        <p>Explore our amazing world.</p>
-        <span class="explore-number">04</span>
-      </article>
-
-    </div>
-
+    <ul>
+      <li>Choose one video, then try the activity away from the screen.</li>
+      <li>Ask simple questions: which colour, how many, what happened next?</li>
+      <li>Set a time limit together before you start.</li>
+    </ul>
   </div>
 </section>
 
-
-<!-- ABOUT -->
-<section class="section about-section" id="about">
-
-  <div class="container about-layout">
-
-    <div class="about-visual">
-      <div class="about-visual-circle">
-        <span class="about-rainbow">🌈</span>
-        <span class="about-bear">🐻</span>
-        <span class="about-heart">♥</span>
-      </div>
-      <div class="about-badge">HAPPY<br>VIBES!</div>
-    </div>
-
-    <div class="about-content">
-      <span class="eyebrow">GET TO KNOW US</span>
-      <h2>Welcome to the <span>FunKidz</span> Family!</h2>
-
-      <p>
-        FunKidz is a happy place for creativity,
-        imagination and exciting discoveries.
-        We believe the world becomes more wonderful
-        when we learn, play and smile together.
-      </p>
-
-      <p>
-        Come and explore our little world.
-        There's always something fun waiting for you!
-      </p>
-
-      <a href="#explore" class="btn btn-primary">
-        Explore Our World <span>→</span>
-      </a>
-    </div>
-
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Have an idea for our next video? Parents, send us a message.</p>
+    <a class="btn" href="mailto:hello@example.com">Email FunKidz</a>
   </div>
 </section>
-
-
-<!-- SUBSCRIBE -->
-<section class="subscribe-section" id="subscribe">
-
-  <div class="container subscribe-box">
-
-    <div class="subscribe-text">
-      <span class="eyebrow">BE PART OF OUR WORLD</span>
-      <h2>Let's Make Every Day <span>Fun!</span></h2>
-      <p>Stay connected with FunKidz for more exciting adventures.</p>
-
-      <button class="btn btn-dark" id="subscribeButton" type="button">
-        YouTube Channel <span>↗</span>
-      </button>
-    </div>
-
-    <div class="subscribe-art">🎈</div>
-
-  </div>
-</section>
-
 </main>
 
+<footer>© <span id="year"></span> FunKidz. All rights reserved.</footer>
 
-<!-- FOOTER -->
-<footer class="footer">
-
-  <div class="container footer-main">
-
-    <div class="footer-brand">
-      <a href="#home">
-        <img src="./assets/funkidz-logo.png" alt="FunKidz Original Logo">
-      </a>
-      <p>Big fun for little stars!</p>
-    </div>
-
-    <div class="footer-column">
-      <h4>Explore</h4>
-      <a href="#home">Home</a>
-      <a href="#videos">Videos</a>
-      <a href="#explore">Explore</a>
-    </div>
-
-    <div class="footer-column">
-      <h4>About</h4>
-      <a href="#about">About FunKidz</a>
-      <a href="#subscribe">Connect With Us</a>
-    </div>
-
-  </div>
-
-  <div class="container footer-bottom">
-    <p>© <span id="year"></span> FunKidz. All rights reserved.</p>
-    <a href="#home">Back to top ↑</a>
-  </div>
-
-</footer>
-
-<script src="./script.js"></script>
-
+<script>
+const star=document.getElementById('star'),msg=document.getElementById('msg');
+const colors=['#fff','#72bd25','#ffd21f','#1ea7dc','#ff8a14'];
+let n=0;
+function show(){
+  star.textContent=n;
+  star.style.background=colors[n%colors.length];
+  msg.textContent=n===10?'Hooray! You counted to 10.':'Tap the circle and count out loud up to 10.';
+}
+star.onclick=()=>{if(n<10)n++;show()};
+document.getElementById('reset').onclick=()=>{n=0;show()};
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
