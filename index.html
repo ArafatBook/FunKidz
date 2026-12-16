@@ -3,82 +3,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>FunKidz admin</title>
+<title>FunKidz | Fun videos and learning for kids</title>
+<meta name="description" content="FunKidz shares cheerful rhymes, stories, drawing and learning videos for children.">
 <link rel="icon" type="image/png" href="fav.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{font:1rem/1.5 system-ui,sans-serif;background:#e8f7fd;color:#171717;margin:0;padding:20px}
-main{max-width:640px;margin:auto}
-img{height:60px}
-fieldset{background:#fff;border:3px solid #171717;border-radius:16px;margin:0 0 20px;padding:18px}
-legend{font-weight:700;background:#ffd21f;border:3px solid #171717;border-radius:8px;padding:2px 12px}
-label{display:block;font-weight:600;margin-bottom:12px}
-input,textarea{width:100%;font:inherit;padding:8px;border:2px solid #777;border-radius:8px;margin-top:4px}
-button{font:700 1rem system-ui,sans-serif;padding:10px 20px;border:3px solid #171717;border-radius:12px;background:#ff8a14;color:#171717;cursor:pointer;margin-right:8px}
-button:disabled{opacity:.5;cursor:default}
-#status{font-weight:700;min-height:1.5em}
+:root{--green:#1ea52c;--lime:#72bd25;--red:#f4330f;--orange:#ff8a14;--yellow:#ffd21f;--blue:#1ea7dc;--ink:#171717;--paper:#fff;--sky:#e8f7fd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--ink);z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0}
+nav img{height:52px;display:block}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700}
+nav ul a:hover{color:var(--red)}
+.hero{background:var(--sky);padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.8rem,7vw,5rem);color:var(--green);text-shadow:1px 1px var(--ink),2px 2px var(--ink),3px 3px var(--ink),4px 4px var(--ink),5px 5px var(--ink),6px 6px var(--ink);margin-bottom:22px}
+.hero p{max-width:46ch;margin-bottom:28px}
+.btn{display:inline-block;font:800 1.15rem 'Baloo 2',cursive;padding:10px 26px;border:3px solid var(--ink);border-radius:14px;background:var(--orange);box-shadow:5px 5px 0 var(--ink);text-decoration:none;margin:0 14px 14px 0;cursor:pointer;color:var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.logo-card{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);padding:40px;transform:rotate(2deg)}
+section{padding:72px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.tile{border:3px solid var(--ink);border-radius:20px;padding:26px;box-shadow:7px 7px 0 var(--ink)}
+.tile h3{font-size:1.7rem;margin-bottom:8px}
+.g{background:var(--lime)}.y{background:var(--yellow)}.b{background:#7fd3f2}.o{background:#ffab55}
+.play{background:var(--yellow);border-block:3px solid var(--ink);text-align:center}
+#star{font:800 clamp(5rem,18vw,9rem) 'Baloo 2',cursive;width:1.5em;height:1.5em;border-radius:50%;border:4px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);cursor:pointer;margin:20px auto;display:block}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.parents ul{padding-left:20px}.parents li{margin-bottom:12px}
+.contact{background:var(--sky);text-align:center}
+.contact p{margin-bottom:24px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
+@media(max-width:760px){.hero .wrap,.parents{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tools{display:flex;gap:8px}.icon{border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:#171717;font:700 1rem Nunito,sans-serif;padding:4px 12px;cursor:pointer}
+#menu{display:none}
+body.dark{--ink:#f4f4f4;--paper:#14202b;--sky:#1c2f3f}
+body.dark header,body.dark .logo-card{background:#fff;color:#171717}
+body.dark header a{color:#171717}
+body.dark .tile,body.dark .play,body.dark .btn:not(.alt),body.dark footer{color:#171717}
+body.dark .btn.alt{background:var(--paper);color:#fff}
+body.dark #star{color:#171717}
+.wave{display:block;width:100%;height:50px;background:var(--sky);fill:var(--paper)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chips button[aria-pressed=true]{background:var(--lime)}
+.tile[hidden]{display:none}
+canvas{width:100%;background:#fff;border:3px solid #171717;border-radius:20px;touch-action:none;cursor:crosshair}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);cursor:pointer}
+.dot[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:3px}
+.quiz{background:var(--sky);text-align:center}
+#q{font:800 2rem 'Baloo 2',cursive;margin-bottom:20px}
+details{border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+summary{font-weight:700;cursor:pointer}
+#top{position:fixed;right:16px;bottom:16px}
+@media(max-width:760px){#menu{display:inline-block}nav ul{display:none;width:100%;flex-direction:column;gap:8px;order:3}nav ul.open{display:flex}}
 </style>
 </head>
 <body>
-<main>
-<img src="logo.png" alt="FunKidz">
-<h1>Admin panel</h1>
-<fieldset><legend>Sign in</legend>
-<label>GitHub username <input id="owner" autocomplete="username"></label>
-<label>Repository name <input id="repo" value="funkidz"></label>
-<label>Access token <input id="token" type="password" autocomplete="off"></label>
-<button id="load" type="button">Load content</button>
-<p id="status" role="status">Ready.</p>
-<noscript><p>JavaScript is off.</p></noscript>
-</fieldset>
-<fieldset><legend>Website content</legend>
-<label>Main heading <input id="title"></label>
-<label>Introduction <textarea id="intro" rows="3"></textarea></label>
-<label>YouTube channel link <input id="youtube" type="url"></label>
-<label>Contact email <input id="email" type="email"></label>
-<label>Videos, one per line: name | https link <textarea id="videos" rows="6"></textarea></label>
-<button id="save" type="button" disabled>Save changes</button>
-</fieldset>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home"><img src="logo.png" alt="FunKidz home"></a>
+    <ul id="links">
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#draw">Draw</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#parents">For parents</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  <div class="tools"><button class="icon" id="theme" type="button" aria-pressed="false">Night mode</button><button class="icon" id="menu" type="button" aria-expanded="false">Menu</button></div>
+  </nav>
+</header>
+
+<main id="home">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Watch, sing and learn together</h1>
+      <p>FunKidz is a bright little corner for rhymes, stories, drawing and first lessons that children and families can enjoy.</p>
+      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn alt" href="#play">Play a game</a>
+    </div>
+    <div class="logo-card"><img src="logo.png" alt="FunKidz logo"></div>
+  </div>
+</div>
+
+<svg class="wave" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25Q150 0 300 25T600 25T900 25T1200 25V50H0Z"/></svg>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>Pick something fun</h2>
+    <div class="chips">
+      <button class="icon" data-f="all" aria-pressed="true">All</button>
+      <button class="icon" data-f="g" aria-pressed="false">Rhymes</button>
+      <button class="icon" data-f="y" aria-pressed="false">Stories</button>
+      <button class="icon" data-f="b" aria-pressed="false">Drawing</button>
+      <button class="icon" data-f="o" aria-pressed="false">Learning</button>
+    </div>
+    <div class="grid">
+      <article class="tile g"><h3>Rhymes</h3><p>Sing-along songs with easy words and happy beats.</p></article>
+      <article class="tile y"><h3>Stories</h3><p>Short tales about kindness, courage and friendship.</p></article>
+      <article class="tile b"><h3>Drawing</h3><p>Step-by-step art that little hands can follow.</p></article>
+      <article class="tile o"><h3>Learning</h3><p>Letters, numbers, colours and shapes through play.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="play">
+  <div class="wrap">
+    <h2>Count the taps</h2>
+    <p id="msg" aria-live="polite">Tap the circle and count out loud up to 10.</p>
+    <button id="star" type="button" aria-label="Tap to count">0</button>
+    <button class="btn alt" id="reset" type="button">Start again</button>
+    <p id="latest" style="margin-top:32px"></p>
+  </div>
+</section>
+
+<section id="draw">
+  <div class="wrap">
+    <h2>Draw something</h2>
+    <div class="chips" id="paint"></div>
+    <canvas id="pad" width="1000" height="500" aria-label="Drawing board"></canvas>
+    <p><button class="btn alt" id="clear" type="button">Clear board</button><button class="btn" id="save" type="button">Save picture</button></p>
+  </div>
+</section>
+
+<section id="quiz" class="quiz">
+  <div class="wrap">
+    <h2>Quick quiz</h2>
+    <p id="q"></p>
+    <div id="answers"></div>
+    <p id="result" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="parents">
+  <div class="wrap parents">
+    <div>
+      <h2>For parents</h2>
+      <p>Screen time works best when you share it. Watch with your child and talk about what you see.</p>
+    </div>
+    <ul>
+      <li>Choose one video, then try the activity away from the screen.</li>
+      <li>Ask simple questions: which colour, how many, what happened next?</li>
+      <li>Set a time limit together before you start.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions parents ask</h2>
+    <details><summary>Who is FunKidz for?</summary><p>Young children, ideally watching with a grown-up.</p></details>
+    <details><summary>Do the games save any information?</summary><p>No. The games on this page do not store or send what your child does.</p></details>
+    <details><summary>How can I suggest a video?</summary><p>Use the email button below.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Have an idea for our next video? Parents, send us a message.</p>
+    <a class="btn" href="mailto:hello@example.com">Email FunKidz</a>
+  </div>
+</section>
 </main>
+
+<footer>© <span id="year"></span> FunKidz. All rights reserved.</footer>
+
+<a class="icon" id="top" href="#home">Top</a>
+
 <script>
-const $=id=>document.getElementById(id);
-const fields=['title','intro','youtube','email'];
-let sha;
-const say=t=>$('status').textContent=t;
-async function api(options={}){
-  const url='https://api.github.com/repos/'+encodeURIComponent($('owner').value.trim())+'/'+encodeURIComponent($('repo').value.trim())+'/contents/content.json';
-  const r=await fetch(url,{cache:'no-store',...options,headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}});
-  if(!r.ok)throw new Error(r.status===401?'Token is wrong or expired.':r.status===404?'Not found. Check the username, repository and token access.':r.status===403?'Token needs Contents: Read and write permission.':r.status===409?'The file changed. Load content again.':'GitHub error '+r.status);
-  return r.json();
+const star=document.getElementById('star'),msg=document.getElementById('msg');
+const colors=['#fff','#72bd25','#ffd21f','#1ea7dc','#ff8a14'];
+let n=0;
+function show(){
+  star.textContent=n;
+  star.style.background=colors[n%colors.length];
+  msg.textContent=n===10?'Hooray! You counted to 10.':'Tap the circle and count out loud up to 10.';
 }
-const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-const encode=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-$('load').onclick=async()=>{
-  if(!$('owner').value.trim()||!$('repo').value.trim()||!$('token').value.trim()){say('Fill in username, repository and token.');return}
-  say('Loading...');$('save').disabled=true;
-  try{
-    const file=await api(),c=JSON.parse(decode(file.content));
-    sha=file.sha;
-    fields.forEach(f=>$(f).value=c[f]||'');
-    $('videos').value=(c.videos||[]).map(v=>v.name+' | '+v.url).join('\n');
-    $('save').disabled=false;say('Content loaded.');
-  }catch(e){say(e.message)}
-};
-$('save').onclick=async()=>{
-  $('status').scrollIntoView({block:'center'});
-  const c={};
-  fields.forEach(f=>c[f]=$(f).value.trim());
-  const lines=$('videos').value.split('\n').filter(l=>l.trim());
-  c.videos=lines.map(l=>{const i=l.lastIndexOf('|');return{name:l.slice(0,i).trim(),url:l.slice(i+1).trim()}});
-  if(c.videos.some(v=>!v.name||!v.url.startsWith('https://'))){say('Each video line needs: name | https link');return}
-  $('save').disabled=true;say('Saving...');
-  try{
-    const r=await api({method:'PUT',body:JSON.stringify({message:'Update website content',content:encode(JSON.stringify(c,null,1)),sha})});
-    sha=r.content.sha;say('Saved. The website updates in a few minutes.');
-  }catch(e){say(e.message)}
-  $('save').disabled=false;
-};
+star.onclick=()=>{if(n<10)n++;show()};
+document.getElementById('reset').onclick=()=>{n=0;show()};
+document.getElementById('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+$('theme').onclick=e=>{const d=document.body.classList.toggle('dark');e.target.textContent=d?'Day mode':'Night mode';e.target.setAttribute('aria-pressed',d)};
+$('menu').onclick=e=>e.target.setAttribute('aria-expanded',$('links').classList.toggle('open'));
+$('links').onclick=()=>{$('links').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f!=='all'&&!t.classList.contains(b.dataset.f));
+});
+const pad=$('pad'),ctx=pad.getContext('2d');
+let pen='#f4330f',down=false;
+function wipe(){ctx.fillStyle='#fff';ctx.fillRect(0,0,pad.width,pad.height)}
+wipe();
+[['Red','#f4330f'],['Green','#1ea52c'],['Blue','#1ea7dc'],['Orange','#ff8a14'],['Black','#171717']].forEach(([name,c],i)=>{
+  const b=document.createElement('button');
+  b.className='dot';b.type='button';b.style.background=c;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{pen=c;[...$('paint').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('paint').appendChild(b);
+});
+const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left-3)*pad.width/pad.clientWidth,(e.clientY-r.top-3)*pad.height/pad.clientHeight]};
+pad.onpointerdown=e=>{down=true;pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pos(e))};
+pad.onpointermove=e=>{if(!down)return;ctx.strokeStyle=pen;ctx.lineWidth=10;ctx.lineCap='round';ctx.lineTo(...pos(e));ctx.stroke()};
+pad.onpointerup=pad.onpointercancel=()=>down=false;
+$('clear').onclick=wipe;
+$('save').onclick=()=>{const a=document.createElement('a');a.download='my-drawing.png';a.href=pad.toDataURL();a.click()};
+const quiz=[['What is 2 + 3?',['4','5','6'],'5'],['Which one can fly?',['Fish','Bird','Cow'],'Bird'],['What colour is a ripe banana?',['Yellow','Blue','Black'],'Yellow']];
+let k=0,score=0;
+function ask(){
+  $('answers').innerHTML='';
+  if(k===quiz.length){$('q').textContent='You got '+score+' out of '+quiz.length+'!';add('Play again',()=>{k=score=0;$('result').textContent='';ask()});return}
+  const[q,opts,right]=quiz[k];$('q').textContent=q;
+  opts.forEach(o=>add(o,()=>{if(o===right){score++;$('result').textContent='Great job!'}else $('result').textContent='The answer was '+right+'.';k++;ask()}));
+}
+function add(t,fn){const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=t;b.onclick=fn;$('answers').appendChild(b)}
+ask();
+fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{
+  if(c.title)document.querySelector('h1').textContent=c.title;
+  if(c.intro)document.querySelector('.hero p').textContent=c.intro;
+  if(/^https:\/\//.test(c.youtube))document.querySelector('.hero a.btn').href=c.youtube;
+  if(c.email)document.querySelector('#contact a').href='mailto:'+c.email;
+  (c.videos||[]).forEach(v=>{
+    if(!/^https:\/\//.test(v.url))return;
+    const a=document.createElement('a');a.className='btn alt';a.href=v.url;a.target='_blank';a.rel='noopener';a.textContent=v.name;
+    $('latest').appendChild(a);
+  });
+}).catch(()=>{});
 </script>
 </body>
 </html>
