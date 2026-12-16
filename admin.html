@@ -29,6 +29,8 @@ button:disabled{opacity:.5;cursor:default}
 <label>Repository name <input id="repo" value="funkidz"></label>
 <label>Access token <input id="token" type="password" autocomplete="off"></label>
 <button id="load" type="button">Load content</button>
+<p id="status" role="status">Ready.</p>
+<noscript><p>JavaScript is off.</p></noscript>
 </fieldset>
 <fieldset><legend>Website content</legend>
 <label>Main heading <input id="title"></label>
@@ -38,7 +40,6 @@ button:disabled{opacity:.5;cursor:default}
 <label>Videos, one per line: name | https link <textarea id="videos" rows="6"></textarea></label>
 <button id="save" type="button" disabled>Save changes</button>
 </fieldset>
-<p id="status" role="status"></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -54,6 +55,7 @@ async function api(options={}){
 const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const encode=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
 $('load').onclick=async()=>{
+  if(!$('owner').value.trim()||!$('repo').value.trim()||!$('token').value.trim()){say('Fill in username, repository and token.');return}
   say('Loading...');$('save').disabled=true;
   try{
     const file=await api(),c=JSON.parse(decode(file.content));
@@ -64,6 +66,7 @@ $('load').onclick=async()=>{
   }catch(e){say(e.message)}
 };
 $('save').onclick=async()=>{
+  $('status').scrollIntoView({block:'center'});
   const c={};
   fields.forEach(f=>c[f]=$(f).value.trim());
   const lines=$('videos').value.split('\n').filter(l=>l.trim());
