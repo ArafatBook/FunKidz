@@ -63,7 +63,13 @@ $('load').onclick=async()=>{
     fields.forEach(f=>$(f).value=c[f]||'');
     $('videos').value=(c.videos||[]).map(v=>v.name+' | '+v.url).join('\n');
     $('save').disabled=false;say('Content loaded.');
-  }catch(e){say(e.message)}
+  }catch(e){
+    if(!e.message.startsWith('Not found')){say(e.message);return}
+    const repo='https://api.github.com/repos/'+encodeURIComponent($('owner').value.trim())+'/'+encodeURIComponent($('repo').value.trim());
+    const r=await fetch(repo,{cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim()}}).catch(()=>null);
+    if(r&&r.ok){sha=undefined;$('save').disabled=false;say('Repository found, but content.json is missing. Fill in the boxes and press Save changes to create it.')}
+    else say('Repository not found. Check the username and repository name, and that the token includes this repository.');
+  }
 };
 $('save').onclick=async()=>{
   $('status').scrollIntoView({block:'center'});
