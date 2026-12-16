@@ -46,18 +46,42 @@ section{padding:72px 0}
 footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
 @media(max-width:760px){.hero .wrap,.parents{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tools{display:flex;gap:8px}.icon{border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:#171717;font:700 1rem Nunito,sans-serif;padding:4px 12px;cursor:pointer}
+#menu{display:none}
+body.dark{--ink:#f4f4f4;--paper:#14202b;--sky:#1c2f3f}
+body.dark header,body.dark .logo-card{background:#fff;color:#171717}
+body.dark header a{color:#171717}
+body.dark .tile,body.dark .play,body.dark .btn:not(.alt),body.dark footer{color:#171717}
+body.dark .btn.alt{background:var(--paper);color:#fff}
+body.dark #star{color:#171717}
+.wave{display:block;width:100%;height:50px;background:var(--sky);fill:var(--paper)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chips button[aria-pressed=true]{background:var(--lime)}
+.tile[hidden]{display:none}
+canvas{width:100%;background:#fff;border:3px solid #171717;border-radius:20px;touch-action:none;cursor:crosshair}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);cursor:pointer}
+.dot[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:3px}
+.quiz{background:var(--sky);text-align:center}
+#q{font:800 2rem 'Baloo 2',cursive;margin-bottom:20px}
+details{border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+summary{font-weight:700;cursor:pointer}
+#top{position:fixed;right:16px;bottom:16px}
+@media(max-width:760px){#menu{display:inline-block}nav ul{display:none;width:100%;flex-direction:column;gap:8px;order:3}nav ul.open{display:flex}}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap" aria-label="Main">
     <a href="#home"><img src="logo.png" alt="FunKidz home"></a>
-    <ul>
+    <ul id="links">
       <li><a href="#videos">Videos</a></li>
       <li><a href="#play">Play</a></li>
+      <li><a href="#draw">Draw</a></li>
+      <li><a href="#quiz">Quiz</a></li>
       <li><a href="#parents">For parents</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+  <div class="tools"><button class="icon" id="theme" type="button" aria-pressed="false">Night mode</button><button class="icon" id="menu" type="button" aria-expanded="false">Menu</button></div>
   </nav>
 </header>
 
@@ -74,9 +98,18 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
   </div>
 </div>
 
+<svg class="wave" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25Q150 0 300 25T600 25T900 25T1200 25V50H0Z"/></svg>
+
 <section id="videos">
   <div class="wrap">
     <h2>Pick something fun</h2>
+    <div class="chips">
+      <button class="icon" data-f="all" aria-pressed="true">All</button>
+      <button class="icon" data-f="g" aria-pressed="false">Rhymes</button>
+      <button class="icon" data-f="y" aria-pressed="false">Stories</button>
+      <button class="icon" data-f="b" aria-pressed="false">Drawing</button>
+      <button class="icon" data-f="o" aria-pressed="false">Learning</button>
+    </div>
     <div class="grid">
       <article class="tile g"><h3>Rhymes</h3><p>Sing-along songs with easy words and happy beats.</p></article>
       <article class="tile y"><h3>Stories</h3><p>Short tales about kindness, courage and friendship.</p></article>
@@ -95,6 +128,24 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
   </div>
 </section>
 
+<section id="draw">
+  <div class="wrap">
+    <h2>Draw something</h2>
+    <div class="chips" id="paint"></div>
+    <canvas id="pad" width="1000" height="500" aria-label="Drawing board"></canvas>
+    <p><button class="btn alt" id="clear" type="button">Clear board</button><button class="btn" id="save" type="button">Save picture</button></p>
+  </div>
+</section>
+
+<section id="quiz" class="quiz">
+  <div class="wrap">
+    <h2>Quick quiz</h2>
+    <p id="q"></p>
+    <div id="answers"></div>
+    <p id="result" aria-live="polite"></p>
+  </div>
+</section>
+
 <section id="parents">
   <div class="wrap parents">
     <div>
@@ -109,6 +160,15 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions parents ask</h2>
+    <details><summary>Who is FunKidz for?</summary><p>Young children, ideally watching with a grown-up.</p></details>
+    <details><summary>Do the games save any information?</summary><p>No. The games on this page do not store or send what your child does.</p></details>
+    <details><summary>How can I suggest a video?</summary><p>Use the email button below.</p></details>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <h2>Say hello</h2>
@@ -119,6 +179,8 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:28px 0}
 </main>
 
 <footer>© <span id="year"></span> FunKidz. All rights reserved.</footer>
+
+<a class="icon" id="top" href="#home">Top</a>
 
 <script>
 const star=document.getElementById('star'),msg=document.getElementById('msg');
@@ -132,6 +194,40 @@ function show(){
 star.onclick=()=>{if(n<10)n++;show()};
 document.getElementById('reset').onclick=()=>{n=0;show()};
 document.getElementById('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+$('theme').onclick=e=>{const d=document.body.classList.toggle('dark');e.target.textContent=d?'Day mode':'Night mode';e.target.setAttribute('aria-pressed',d)};
+$('menu').onclick=e=>e.target.setAttribute('aria-expanded',$('links').classList.toggle('open'));
+$('links').onclick=()=>{$('links').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f!=='all'&&!t.classList.contains(b.dataset.f));
+});
+const pad=$('pad'),ctx=pad.getContext('2d');
+let pen='#f4330f',down=false;
+function wipe(){ctx.fillStyle='#fff';ctx.fillRect(0,0,pad.width,pad.height)}
+wipe();
+[['Red','#f4330f'],['Green','#1ea52c'],['Blue','#1ea7dc'],['Orange','#ff8a14'],['Black','#171717']].forEach(([name,c],i)=>{
+  const b=document.createElement('button');
+  b.className='dot';b.type='button';b.style.background=c;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{pen=c;[...$('paint').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('paint').appendChild(b);
+});
+const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left-3)*pad.width/pad.clientWidth,(e.clientY-r.top-3)*pad.height/pad.clientHeight]};
+pad.onpointerdown=e=>{down=true;pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pos(e))};
+pad.onpointermove=e=>{if(!down)return;ctx.strokeStyle=pen;ctx.lineWidth=10;ctx.lineCap='round';ctx.lineTo(...pos(e));ctx.stroke()};
+pad.onpointerup=pad.onpointercancel=()=>down=false;
+$('clear').onclick=wipe;
+$('save').onclick=()=>{const a=document.createElement('a');a.download='my-drawing.png';a.href=pad.toDataURL();a.click()};
+const quiz=[['What is 2 + 3?',['4','5','6'],'5'],['Which one can fly?',['Fish','Bird','Cow'],'Bird'],['What colour is a ripe banana?',['Yellow','Blue','Black'],'Yellow']];
+let k=0,score=0;
+function ask(){
+  $('answers').innerHTML='';
+  if(k===quiz.length){$('q').textContent='You got '+score+' out of '+quiz.length+'!';add('Play again',()=>{k=score=0;$('result').textContent='';ask()});return}
+  const[q,opts,right]=quiz[k];$('q').textContent=q;
+  opts.forEach(o=>add(o,()=>{if(o===right){score++;$('result').textContent='Great job!'}else $('result').textContent='The answer was '+right+'.';k++;ask()}));
+}
+function add(t,fn){const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=t;b.onclick=fn;$('answers').appendChild(b)}
+ask();
 </script>
 </body>
 </html>
